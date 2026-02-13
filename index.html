@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه راهنمایی و رانندگی</title>
+
+<style>
+body{
+    font-family:Tahoma;
+    background:#eef2f7;
+    direction:rtl;
+    text-align:center;
+    margin:0;
+}
+
+/* لوگو */
+.logo{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#0d47a1;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    font-weight:bold;
+    margin:20px auto 5px;
+}
+
+h2{
+    font-size:16px;
+    color:#0d47a1;
+    margin:5px 0 10px;
+}
+
+.box{
+    background:#fff;
+    width:95%;
+    max-width:320px;
+    margin:8px auto;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+
+input{
+    width:100%;
+    padding:9px;
+    margin:6px 0;
+    font-size:13px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#1976d2;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.hidden{display:none}
+
+/* لودینگ */
+.loader{
+    border:6px solid #ddd;
+    border-top:6px solid #1976d2;
+    border-radius:50%;
+    width:55px;
+    height:55px;
+    margin:20px auto;
+    animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg)}}
+
+/* صفحه نتیجه */
+.result-header{
+    font-size:15px;
+    font-weight:bold;
+    border-bottom:2px solid #1976d2;
+    padding-bottom:4px;
+    margin-bottom:8px;
+}
+
+.result-body{
+    font-size:13px;
+    text-align:justify;
+    line-height:1.5;
+}
+
+.note{
+    font-size:11px;
+    color:gray;
+    margin-top:8px;
+}
+
+/* مهر */
+.stamp{
+    margin:15px auto;
+    width:90px;
+    height:90px;
+    border:3px solid green;
+    border-radius:50%;
+    color:green;
+    font-size:14px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:rotate(-15deg);
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحه اول -->
+<div id="page1">
+    <div class="logo">راهور</div>
+    <h2>سامانه راهنمایی و رانندگی</h2>
+
+    <div class="box">
+        <input id="name" placeholder="نام و نام خانوادگی">
+        <input id="national" placeholder="کد ملی">
+        <input id="phone" placeholder="شماره تماس مالک">
+        <input type="date" id="date">
+        <button onclick="startCheck()">ثبت استعلام</button>
+    </div>
+</div>
+
+<!-- لودینگ -->
+<div class="box hidden" id="page2">
+    <div class="loader"></div>
+    <p style="font-size:13px">در حال بررسی اطلاعات...</p>
+</div>
+
+<!-- نتیجه -->
+<div class="box hidden" id="page3">
+    <div class="result-header">نتیجه استعلام</div>
+    <div class="result-body" id="resultText"></div>
+    <div class="note"></div>
+    <div class="stamp">تأیید شد</div>
+</div>
+
+<script>
+function startCheck(){
+    let name=nameEl.value;
+    let national=nationalEl.value;
+    if(!name||!national||!phoneEl.value||!dateEl.value){
+        alert("همه فیلدها را پر کنید");
+        return;
+    }
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+    setTimeout(()=>{
+        page2.classList.add("hidden");
+        page3.classList.remove("hidden");
+        resultText.innerText=
+        "به این وسیله به استحضار می‌رساند:\n\n"+
+        "خانم / آقا "+name+"\n"+
+        "با کد ملی "+national+"\n"+
+        "گواهینامه رانندگی نامبرده در سامانه پلیس راهنمایی و رانندگی (راهور فراجا) ثبت گردیده و دارای اعتبار می‌باشد.";
+    },4000);
+}
+
+const nameEl=document.getElementById("name");
+const nationalEl=document.getElementById("national");
+const phoneEl=document.getElementById("phone");
+const dateEl=document.getElementById("date");
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const page3=document.getElementById("page3");
+const resultText=document.getElementById("resultText");
+</script>
+
+</body>
+</html>
